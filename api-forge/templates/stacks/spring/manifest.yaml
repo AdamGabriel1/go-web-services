@@ -1,0 +1,27 @@
+name: spring
+display_name: "Spring Boot (Java, Maven)"
+placeholders:
+  - name: project_name
+    required: true
+features:
+  - name: auth
+    variants: [jwt]
+    overlay: "auth-{{variant}}"
+  - name: docker
+    overlay: docker
+  - name: ci
+    variants: [github, gitlab]
+    overlay: "ci-{{variant}}"
+  - name: db
+    variants: [postgres]
+    overlay: "db-{{variant}}"
+hooks:
+  post_generate:
+    - cmd: "chmod +x mvnw"
+      when: "always"
+    - cmd: "./mvnw -q -DskipTests compile"
+      when: "ci"
+validations: []
+run:
+  cmd:
+    - "./mvnw spring-boot:run"

@@ -1,0 +1,10 @@
+stages:
+  - test
+
+test:
+  stage: test
+  image: golang:1.22-alpine
+  script:
+    - go mod tidy
+    - go test ./...
+    - go vet ./...

@@ -1,0 +1,14 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: {{.ProjectName}}
+{{if eq .DB "postgres"}}
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/{{.ProjectName}}}
+    username: postgres
+    password: postgres
+  jpa:
+    hibernate:
+      ddl-auto: update
+{{end}}

@@ -1,0 +1,26 @@
+name: gin
+display_name: "Gin (Go)"
+placeholders:
+  - name: project_name
+    required: true
+features:
+  - name: auth
+    variants: [jwt]
+    overlay: "auth-{{variant}}"
+  - name: docker
+    overlay: docker
+  - name: ci
+    variants: [github, gitlab]
+    overlay: "ci-{{variant}}"
+  - name: db
+    variants: [postgres]
+    overlay: "db-{{variant}}"
+hooks:
+  post_generate:
+    - cmd: "go mod tidy"
+      when: "always"
+validations: []
+run:
+  cmd:
+    - "go mod tidy"
+    - "go run ."

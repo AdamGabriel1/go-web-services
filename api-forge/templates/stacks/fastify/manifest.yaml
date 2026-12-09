@@ -1,0 +1,31 @@
+name: fastify
+display_name: "Fastify (Node.js)"
+placeholders:
+  - name: project_name
+    required: true
+features:
+  - name: auth
+    variants: [jwt, oauth]
+    overlay: "auth-{{variant}}"
+  - name: docker
+    overlay: docker
+  - name: ci
+    variants: [github, gitlab]
+    overlay: "ci-{{variant}}"
+  - name: db
+    variants: [postgres, mysql, sqlite]
+    overlay: "db-{{variant}}"
+hooks:
+  post_generate:
+    - cmd: "npm install"
+      when: "always"
+    - cmd: "npm run lint -- --fix"
+      when: "ci"
+validations:
+  - id: oauth-requires-db
+    expr: "auth == 'oauth' -> db != ''"
+    message: "auth=oauth requires --db=<postgres|mysql|sqlite>"
+run:
+  cmd:
+    - "npm install"
+    - "npm run dev"

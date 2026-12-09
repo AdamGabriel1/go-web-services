@@ -1,0 +1,4 @@
+#!/bin/sh
+# Maven wrapper stub. The real mvnw script is ~250 lines; this stub keeps the
+# scaffold small and lets CI download Maven on demand.
+exec mvn "$@"

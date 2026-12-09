@@ -1,0 +1,4 @@
+{{.ProjectName}}.exe
+{{.ProjectName}}
+.env
+.DS_Store

@@ -1,0 +1,9 @@
+{
+  "limite_por_minuto": 60,
+  "confia_proxy": false,
+  "chaves": ["troque-esta-chave-por-uma-longa"],
+  "rotas": [
+    {"prefixo": "/usuarios", "destino": "http://localhost:9001"},
+    {"prefixo": "/pedidos",  "destino": "http://localhost:9002"}
+  ]
+}

@@ -1,0 +1,13 @@
+import Database from 'better-sqlite3';
+
+const db = new Database(process.env.DATABASE_URL?.replace(/^file:/, '') || './{{.ProjectName}}.db');
+
+db.exec('CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, name TEXT)');
+
+export default async function dbPlugin(app) {
+  app.get('/items', async () => {
+    const items = db.prepare('SELECT id, name FROM items ORDER BY id LIMIT 100').all();
+    return { items };
+  });
+  app.addHook('onClose', async () => db.close());
+}

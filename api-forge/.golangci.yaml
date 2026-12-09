@@ -1,0 +1,42 @@
+version: "2"
+
+run:
+  timeout: 5m
+  go: "1.22"
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - gosimple
+    - govet
+    - ineffassign
+    - staticcheck
+    - unused
+    - misspell
+    - revive
+    - gofmt
+    - goimports
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+  settings:
+    goimports:
+      local-prefixes:
+        - github.com/AdamGabriel1/api-forge
+
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
+  exclude-rules:
+    # Test files may use magic numbers and shadowed names freely.
+    - path: _test\.go
+      linters: [revive]
+    - path: _test\.go
+      text: "should not use dot imports"
+    # The TUI uses lipgloss styles and dot-imports are not used; suppress
+    # shadowed-var warnings in tight loops.
+    - path: internal/tui/
+      linters: [revive]

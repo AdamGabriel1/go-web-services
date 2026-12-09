@@ -1,0 +1,24 @@
+import Fastify from 'fastify';
+
+const app = Fastify({ logger: true });
+
+app.get('/health', async () => ({ status: 'ok', name: '{{.ProjectName}}' }));
+
+{{if eq .Auth "jwt"}}
+await app.register(import('./plugins/auth.js'));
+{{end}}
+{{if eq .DB "postgres"}}
+await app.register(import('./db/index.js'));
+{{else if eq .DB "mysql"}}
+await app.register(import('./db/index.js'));
+{{else if eq .DB "sqlite"}}
+await app.register(import('./db/index.js'));
+{{end}}
+
+const port = Number(process.env.PORT || 3000);
+const host = process.env.HOST || '0.0.0.0';
+
+app.listen({ port, host }).catch((err) => {
+  app.log.error(err);
+  process.exit(1);
+});

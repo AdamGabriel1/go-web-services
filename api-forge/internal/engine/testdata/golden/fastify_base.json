@@ -1,0 +1,12 @@
+{
+  "stack": "fastify",
+  "out": "./myapi",
+  "overlays": [],
+  "files": [
+    ".eslintrc.json",
+    ".gitignore",
+    "README.md",
+    "package.json",
+    "src/index.js"
+  ]
+}

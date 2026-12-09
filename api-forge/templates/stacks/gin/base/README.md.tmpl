@@ -1,0 +1,31 @@
+# {{.ProjectName}}
+
+Gin (Go) API scaffolded by **api-forge**.
+
+## Run
+
+```bash
+go mod tidy
+go run .
+```
+
+Server listens on `:8080` (override with `PORT` env).
+
+## Endpoints
+
+- `GET /health` — liveness probe.
+{{if eq .Auth "jwt"}}
+- `POST /login` — issues a JWT for `{ user: 'admin', pass: 'admin' }`.
+- `GET /me` — returns the decoded JWT payload (requires `Authorization: Bearer <token>`).
+{{end}}
+{{if eq .DB "postgres"}}
+- `GET /items` — lists rows from the `items` table.
+{{end}}
+
+## Stack
+
+- **Stack:** {{.Stack}}
+- **Auth:** {{or .Auth "none"}}
+- **DB:** {{or .DB "none"}}
+- **Docker:** {{if .Docker}}yes{{else}}no{{end}}
+- **CI:** {{or .CI "none"}}

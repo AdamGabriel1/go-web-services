@@ -1,0 +1,11 @@
+{
+  "stack": "gin",
+  "out": "./myapi",
+  "overlays": [],
+  "files": [
+    ".gitignore",
+    "README.md",
+    "cmd/main.go",
+    "go.mod"
+  ]
+}

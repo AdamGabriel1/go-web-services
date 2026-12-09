@@ -1,0 +1,77 @@
+package com.example.demo;
+
+import io.jsonwebtoken.Jwts;
+import io.jsonwebtoken.security.Keys;
+import jakarta.servlet.FilterChain;
+import jakarta.servlet.ServletException;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.config.annotation.web.builders.HttpSecurity;
+import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
+import org.springframework.security.config.http.SessionCreationPolicy;
+import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.web.bind.annotation.*;
+
+import javax.crypto.SecretKey;
+import java.io.IOException;
+import java.util.Map;
+
+@Configuration
+@EnableWebSecurity
+public class SecurityConfig {
+
+	static final SecretKey KEY = Keys.hmacShaKeyFor(
+		System.getenv().getOrDefault("JWT_SECRET", "dev-secret-change-me-32-bytes-long-padding").getBytes());
+
+	@Bean
+	SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+		http.csrf().disable()
+			.sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS).and()
+			.authorizeHttpRequests(auth -> auth
+				.requestMatchers("/login", "/health").permitAll()
+				.anyRequest().authenticated())
+			.addFilterBefore(new JwtFilter(), UsernamePasswordAuthenticationFilter.class);
+		return http.build();
+	}
+
+	static class JwtFilter extends UsernamePasswordAuthenticationFilter {
+		@Override
+		protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
+				throws ServletException, IOException {
+			String auth = req.getHeader("Authorization");
+			if (auth != null && auth.startsWith("Bearer ")) {
+				try {
+					String sub = Jwts.parser().verifyWith(KEY).build().parseSignedClaims(auth.substring(7))
+						.getPayload().getSubject();
+					req.setAttribute("user", sub);
+				} catch (Exception ignored) {
+					res.setStatus(401);
+					return;
+				}
+			}
+			chain.doFilter(req, res);
+		}
+	}
+
+	@RestController
+	static class AuthController {
+		@PostMapping("/login")
+		public Map<String, String> login(@RequestBody Map<String, String> body) {
+			if (!"admin".equals(body.get("user")) || !"admin".equals(body.get("pass"))) {
+				throw new RuntimeException("invalid credentials");
+			}
+			String token = Jwts.builder().subject("admin").expiration(
+				java.util.Date.from(java.time.Instant.now().plus(java.time.Duration.ofHours(1))))
+				.signWith(KEY).compact();
+			return Map.of("token", token);
+		}
+
+		@GetMapping("/me")
+		public Map<String, String> me(HttpServletRequest req) {
+			return Map.of("user", String.valueOf(req.getAttribute("user")));
+		}
+	}
+}

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diário de estudos</title>
+<style>
+  :root { --bg:#f6f5fb; --card:#fff; --ink:#21203a; --muted:#6b6890; --accent:#5b4bc4; --line:#e2dfef; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#15142a; --card:#1e1d38; --ink:#e9e7ff; --muted:#a6a2d0; --accent:#9d8ff0; --line:#353361; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family: system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; display:grid; gap:14px; }
+  h1 { font-size:1.4rem; margin:8px 0 0; }
+  section { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  h2 { font-size:1rem; margin:0 0 10px; }
+  form { display:flex; flex-wrap:wrap; gap:8px; }
+  input, textarea, button { font:inherit; padding:9px; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--ink); }
+  input, textarea { flex:1 1 150px; min-width:0; }
+  textarea { width:100%; }
+  button { background:var(--accent); color:#fff; border:none; cursor:pointer; }
+  .streak { font-size:2rem; font-weight:700; color:var(--accent); }
+  .bar { height:8px; background:var(--accent); border-radius:4px; }
+  .row { display:grid; grid-template-columns: 110px 1fr; gap:8px; align-items:center; font-size:.92rem; }
+  li { padding:8px 0; border-top:1px solid var(--line); list-style:none; }
+  ul { padding:0; margin:0; }
+  .muted { color:var(--muted); font-size:.9rem; }
+  .msg { min-height:1.2em; font-size:.9rem; color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Diário de estudos</h1>
+
+  <section>
+    <h2>Sequência</h2>
+    <div class="streak" id="streak">—</div>
+    <p class="muted">dias seguidos com estudo</p>
+  </section>
+
+  <section>
+    <h2>Nova sessão</h2>
+    <form id="sessao">
+      <input name="data" type="date" required>
+      <input name="minutos" type="number" min="1" max="1440" placeholder="Minutos" required>
+      <input name="tema" placeholder="Tema (ex.: SQL, índices)" required>
+      <input name="tags" placeholder="Tags separadas por vírgula (ex.: sql, go)">
+      <textarea name="nota" rows="2" placeholder="Anotação do que aprendi"></textarea>
+      <button type="submit">Registrar</button>
+    </form>
+    <p class="msg" id="msg"></p>
+  </section>
+
+  <section>
+    <h2>Últimos 30 dias por tag</h2>
+    <div id="totais" style="display:grid;gap:8px"></div>
+  </section>
+
+  <section>
+    <h2>Sessões</h2>
+    <ul id="lista"></ul>
+    <p><a href="/api/exportar" id="exp" style="color:var(--accent)">Exportar em Markdown</a></p>
+  </section>
+</main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+async function carregar() {
+  const [resumo, sessoes] = await Promise.all([fetch('/api/resumo').then(r => r.json()), fetch('/api/sessoes').then(r => r.json())]);
+  $('#streak').textContent = resumo.streak;
+  const max = Math.max(1, ...resumo.totais.map(t => t.minutos));
+  $('#totais').innerHTML = resumo.totais.map(t => `
+    <div class="row"><span>#${esc(t.tag)}</span><div class="bar" style="width:${(t.minutos / max * 100).toFixed(0)}%"></div></div>
+    <div class="muted" style="grid-column:2">${t.minutos} min</div>`).join('') || '<span class="muted">Sem sessões no período.</span>';
+  $('#lista').innerHTML = sessoes.map(s => `
+    <li><strong>${esc(s.data)}</strong> · ${esc(s.tema)} · ${s.minutos} min
+      ${s.tags?.length ? '<span class="muted">#' + s.tags.map(esc).join(' #') + '</span>' : ''}
+      ${s.nota ? '<div class="muted">' + esc(s.nota) + '</div>' : ''}
+      <button class="apagar" data-id="${s.id}" style="background:none;color:var(--muted);padding:2px 6px">apagar</button></li>`).join('') || '<li class="muted">Nenhuma sessão ainda.</li>';
+}
+
+$('#sessao input[name=data]').value = new Date().toISOString().slice(0, 10);
+
+$('#sessao').addEventListener('submit', async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target));
+  const body = { data: f.data, minutos: Number(f.minutos), tema: f.tema, nota: f.nota,
+    tags: (f.tags || '').split(',') };
+  const r = await fetch('/api/sessoes', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  if (!r.ok) { $('#msg').textContent = d.erro; return; }
+  $('#msg').textContent = 'Sessão registrada.';
+  e.target.minutos.value = ''; e.target.tema.value = ''; e.target.tags.value = ''; e.target.nota.value = '';
+  carregar();
+});
+
+$('#lista').addEventListener('click', async e => {
+  const b = e.target.closest('button.apagar');
+  if (!b || !confirm('Apagar esta sessão?')) return;
+  const r = await fetch('/api/sessoes/' + b.dataset.id, { method: 'DELETE' });
+  if (!r.ok) { $('#msg').textContent = 'Não foi possível apagar.'; return; }
+  carregar();
+});
+
+carregar();
+</script>
+</body>
+</html>

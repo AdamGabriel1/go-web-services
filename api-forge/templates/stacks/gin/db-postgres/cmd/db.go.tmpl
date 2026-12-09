@@ -1,0 +1,45 @@
+package main
+
+import (
+	"net/http"
+	"os"
+
+	"github.com/gin-gonic/gin"
+	"github.com/jackc/pgx/v5/pgxpool"
+)
+
+var dbPool *pgxpool.Pool
+
+func registerDB(r *gin.Engine) {
+	url := os.Getenv("DATABASE_URL")
+	if url == "" {
+		url = "postgres://postgres:postgres@localhost:5432/{{.ProjectName}}?sslmode=disable"
+	}
+	pool, err := pgxpool.New(r.GetCtx(), url)
+	if err != nil {
+		panic(err)
+	}
+	dbPool = pool
+	r.GET("/items", func(c *gin.Context) {
+		rows, err := pool.Query(c, "SELECT id, name FROM items ORDER BY id LIMIT 100")
+		if err != nil {
+			c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+			return
+		}
+		defer rows.Close()
+		type item struct {
+			ID   int    `json:"id"`
+			Name string `json:"name"`
+		}
+		var items []item
+		for rows.Next() {
+			var it item
+			if err := rows.Scan(&it.ID, &it.Name); err != nil {
+				c.JSON(http.StatusInternalServerError, gin.H{"error": err.Error()})
+				return
+			}
+			items = append(items, it)
+		}
+		c.JSON(http.StatusOK, gin.H{"items": items})
+	})
+}

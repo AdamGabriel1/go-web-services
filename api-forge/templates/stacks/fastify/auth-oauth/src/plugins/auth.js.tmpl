@@ -1,0 +1,18 @@
+import oauthPlugin from '@fastify/oauth2';
+
+export default async function oauth(app) {
+  app.register(oauthPlugin, {
+    name: 'github',
+    credentials: {
+      client: { id: process.env.OAUTH_CLIENT_ID, secret: process.env.OAUTH_CLIENT_SECRET },
+      auth: oauthPlugin.GITHUB_CONFIGURATION,
+    },
+    startRedirectPath: '/login/github',
+    callbackUri: process.env.OAUTH_CALLBACK || 'http://localhost:3000/login/github/callback',
+  });
+
+  app.get('/login/github/callback', async (req) => {
+    const { token } = await app.githubOAuth.getAccessTokenFromAuthorizationCodeFlow(req);
+    return { access_token: token.access_token };
+  });
+}

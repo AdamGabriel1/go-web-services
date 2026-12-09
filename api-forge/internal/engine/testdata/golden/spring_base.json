@@ -1,0 +1,15 @@
+{
+  "stack": "spring",
+  "out": "./myapi",
+  "overlays": [],
+  "files": [
+    ".gitignore",
+    ".mvn/wrapper/maven-wrapper.properties",
+    "README.md",
+    "mvnw",
+    "pom.xml",
+    "src/main/java/com/example/demo/Application.java",
+    "src/main/resources/application.yml",
+    "src/test/java/com/example/demo/ApplicationTests.java"
+  ]
+}

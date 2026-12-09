@@ -1,0 +1,13 @@
+import mysql from 'mysql2/promise';
+
+const pool = mysql.createPool({
+  uri: process.env.DATABASE_URL || 'mysql://root:root@localhost:3306/{{.ProjectName}}',
+});
+
+export default async function dbPlugin(app) {
+  app.get('/items', async () => {
+    const [rows] = await pool.query('SELECT id, name FROM items ORDER BY id LIMIT 100');
+    return { items: rows };
+  });
+  app.addHook('onClose', async () => pool.end());
+}

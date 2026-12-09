@@ -1,0 +1,31 @@
+# {{.ProjectName}}
+
+Fastify API scaffolded by **api-forge**.
+
+## Run
+
+```bash
+npm install
+npm run dev
+```
+
+Server listens on `http://localhost:3000` (override with `PORT` env).
+
+## Endpoints
+
+- `GET /health` — liveness probe.
+{{if eq .Auth "jwt"}}
+- `POST /login` (added by auth-jwt overlay) — issues a JWT for `{ user: 'admin', pass: 'admin' }`.
+- `GET /me` — returns the decoded JWT payload (requires `Authorization: Bearer <token>`).
+{{end}}
+{{if or (eq .DB "postgres") (eq .DB "mysql") (eq .DB "sqlite")}}
+- `GET /items` — lists rows from the `items` table (added by db overlay).
+{{end}}
+
+## Stack
+
+- **Stack:** {{.Stack}}
+- **Auth:** {{or .Auth "none"}}
+- **DB:** {{or .DB "none"}}
+- **Docker:** {{if .Docker}}yes{{else}}no{{end}}
+- **CI:** {{or .CI "none"}}

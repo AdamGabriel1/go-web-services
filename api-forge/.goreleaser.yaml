@@ -1,0 +1,93 @@
+version: 2
+
+project_name: api-forge
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: api-forge
+    main: .
+    binary: api-forge
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+      - -X github.com/AdamGabriel1/api-forge/internal/engine.Version={{.Version}}
+    targets:
+      - linux_amd64
+      - linux_arm64
+      - darwin_amd64
+      - darwin_arm64
+      - windows_amd64
+      - windows_arm64
+
+archives:
+  - id: default
+    name_template: >-
+      {{ .ProjectName }}_
+      {{- .Version }}_
+      {{- .Os }}_
+      {{- .Arch }}
+    format: tar.gz
+    format_overrides:
+      - goos: windows
+        format: zip
+    files:
+      - README.md
+      - LICENSE*
+      - docs/**
+
+checksum:
+  name_template: 'checksums.txt'
+
+snapshot:
+  version_template: '{{ .Version }}-next'
+
+changelog:
+  sort: asc
+  use: github
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^chore:'
+      - Merge pull request
+      - Merge branch
+  groups:
+    - title: 'New Features'
+      regexp: '^.*?feat(\([[:word:]]+\))??!?:.+$'
+      order: 0
+    - title: 'Bug Fixes'
+      regexp: '^.*?fix(\([[:word:]]+\))??!?:.+$'
+      order: 1
+    - title: 'Refactors'
+      regexp: '^.*?refactor(\([[:word:]]+\))??!?:.+$'
+      order: 2
+    - title: 'Others'
+      order: 999
+
+brews:
+  - repository:
+      owner: AdamGabriel1
+      name: homebrew-tap
+      branch: main
+      token: '{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}'
+    homepage: https://github.com/AdamGabriel1/api-forge
+    description: Scaffold multi-stack backend projects from versioned templates.
+    license: MIT
+    install: |
+      bin.install "api-forge"
+    test: |
+      system "#{bin}/api-forge", "version"
+
+release:
+  github:
+    owner: AdamGabriel1
+    name: api-forge
+  draft: false
+  prerelease: auto
+  name_template: 'v{{.Version}}'

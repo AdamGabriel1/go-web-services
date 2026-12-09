@@ -1,0 +1,26 @@
+import jwt from 'jsonwebtoken';
+
+const SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+
+export default async function authPlugin(app) {
+  app.post('/login', async (req, reply) => {
+    const { user, pass } = req.body || {};
+    if (user !== 'admin' || pass !== 'admin') {
+      return reply.code(401).send({ error: 'invalid credentials' });
+    }
+    const token = jwt.sign({ sub: 'admin' }, SECRET, { expiresIn: '1h' });
+    return { token };
+  });
+
+  app.addHook('onRequest', async (req, reply) => {
+    if (req.url === '/login' || req.url === '/health') return;
+    const auth = req.headers.authorization || '';
+    const m = auth.match(/^Bearer (.+)$/);
+    if (!m) return reply.code(401).send({ error: 'missing token' });
+    try {
+      req.user = jwt.verify(m[1], SECRET);
+    } catch {
+      return reply.code(401).send({ error: 'invalid token' });
+    }
+  });
+}

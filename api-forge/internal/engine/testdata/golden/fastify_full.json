@@ -1,0 +1,24 @@
+{
+  "stack": "fastify",
+  "out": "./myapi",
+  "overlays": [
+    "auth-jwt",
+    "ci-github",
+    "db-postgres",
+    "docker"
+  ],
+  "files": [
+    ".dockerignore",
+    ".env.example",
+    ".eslintrc.json",
+    ".github/workflows/ci.yml",
+    ".gitignore",
+    "Dockerfile",
+    "README.md",
+    "docker-compose.yml",
+    "package.json",
+    "src/db/index.js",
+    "src/index.js",
+    "src/plugins/auth.js"
+  ]
+}

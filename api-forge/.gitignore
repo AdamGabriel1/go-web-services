@@ -1,0 +1,14 @@
+# Build artifacts
+bin/
+dist/
+coverage.out
+coverage.html
+
+# Editor / OS
+.idea/
+.vscode/
+.DS_Store
+
+# Go workspace files (only relevant when developing with go.work)
+go.work
+go.work.sum
