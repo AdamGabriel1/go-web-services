@@ -1,0 +1,4 @@
+:root{--accent:#ffcf33;--on-accent:#1b1600;--link:light-dark(#7a5b00,#ffcf33)}
+section{border-top:1px solid var(--line);margin-top:28px;padding-top:22px}
+.route{margin-bottom:6px}.route h2{flex:0 1 auto;font-size:19px}.route .btn{margin-left:auto}
+.login{max-width:440px}
