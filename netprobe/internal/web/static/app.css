@@ -1,0 +1,4 @@
+:root{--accent:#0b6b61;--on-accent:#fff;--link:light-dark(#0b6b61,#5fd0c2)}
+.strip{display:flex;gap:1px;height:38px;margin-bottom:8px}.strip div{flex:1;background:var(--c,var(--line))}
+.phases{display:grid;grid-template-columns:max-content minmax(0,1fr) max-content;gap:10px 16px;align-items:center;max-width:820px}
+.track{background:var(--soft);height:20px}.track div{background:var(--accent);height:100%}

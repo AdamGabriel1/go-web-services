@@ -1,0 +1,28 @@
+netprobe
+netprobe.db
+netprobe.db-*
+*.zip
+
+# Binários e compilados
+/netprobe
+/netprobe
+*.exe
+*.test
+*.out
+bin/
+dist/
+# Bancos e dados locais
+*.db
+*.db-*
+*.minidb
+*.sqlite*
+# Segredos e ambiente
+.env
+.env.*
+!.env.example
+# Sistema e editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.vs/

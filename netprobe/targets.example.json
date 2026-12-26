@@ -1,0 +1,43 @@
+{
+  "database": "netprobe.db",
+  "webhook": "https://hooks.exemplo.com/netprobe",
+  "targets": [
+    {
+      "name": "site-principal",
+      "type": "http",
+      "target": "https://www.exemplo.com",
+      "interval": "30s",
+      "timeout": "5s",
+      "failure_threshold": 3,
+      "degraded_latency": "800ms",
+      "expect_status": 200,
+      "cert_warn_days": [30, 15, 7]
+    },
+    {
+      "name": "api-banco",
+      "type": "tcp",
+      "target": "db.exemplo.com:5432",
+      "interval": "1m",
+      "timeout": "3s",
+      "failure_threshold": 2,
+      "degraded_latency": "300ms"
+    },
+    {
+      "name": "resolucao-dns",
+      "type": "dns",
+      "target": "exemplo.com",
+      "interval": "1m",
+      "timeout": "3s",
+      "failure_threshold": 2
+    },
+    {
+      "name": "certificado-tls",
+      "type": "tls",
+      "target": "api.exemplo.com:443",
+      "interval": "6h",
+      "timeout": "5s",
+      "failure_threshold": 1,
+      "cert_warn_days": [30, 15, 7]
+    }
+  ]
+}
