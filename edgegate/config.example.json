@@ -1,0 +1,22 @@
+{
+  "listen": ":8080",
+  "timeouts": {"read_header": "5s", "idle": "60s", "upstream": "10s", "shutdown": "15s"},
+  "rate_limit": {"enabled": true, "rps": 5, "burst": 10, "api_key_header": "X-API-Key", "idle_ttl": "10m"},
+  "health": {"path": "/healthz", "interval": "5s", "timeout": "1s"},
+  "routes": [
+    {
+      "name": "api-v1",
+      "path_prefix": "/api/v1/",
+      "strategy": "round_robin",
+      "upstreams": ["http://127.0.0.1:9001", "http://127.0.0.1:9002", "http://127.0.0.1:9003"],
+      "circuit_breaker": {"failure_threshold": 3, "cooldown": "10s"}
+    },
+    {
+      "name": "legacy",
+      "path_prefix": "/legacy/",
+      "strategy": "least_connections",
+      "upstreams": ["http://127.0.0.1:9004"],
+      "circuit_breaker": {"failure_threshold": 5, "cooldown": "30s"}
+    }
+  ]
+}
