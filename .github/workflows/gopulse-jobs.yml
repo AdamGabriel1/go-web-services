@@ -1,0 +1,25 @@
+name: gopulse-jobs
+on:
+  push:
+    branches: [main]
+    paths: ['gopulse-jobs/**', '.github/workflows/gopulse-jobs.yml']
+  pull_request:
+    paths: ['gopulse-jobs/**', '.github/workflows/gopulse-jobs.yml']
+
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: gopulse-jobs
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: gopulse-jobs/go.mod
+          cache-dependency-path: gopulse-jobs/go.sum
+      - run: go vet ./...
+      - run: go test ./...
