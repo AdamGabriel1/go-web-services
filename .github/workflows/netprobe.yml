@@ -1,0 +1,25 @@
+name: netprobe
+on:
+  push:
+    branches: [main]
+    paths: ['netprobe/**', '.github/workflows/netprobe.yml']
+  pull_request:
+    paths: ['netprobe/**', '.github/workflows/netprobe.yml']
+
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: netprobe
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: netprobe/go.mod
+          cache-dependency-path: netprobe/go.sum
+      - run: go vet ./...
+      - run: go test ./...
