@@ -1,0 +1,25 @@
+name: edgegate
+on:
+  push:
+    branches: [main]
+    paths: ['edgegate/**', '.github/workflows/edgegate.yml']
+  pull_request:
+    paths: ['edgegate/**', '.github/workflows/edgegate.yml']
+
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: edgegate
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: edgegate/go.mod
+          cache-dependency-path: edgegate/go.sum
+      - run: go vet ./...
+      - run: go test ./...
