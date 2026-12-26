@@ -1,6 +1,6 @@
-netprobe
-netprobe.db
-netprobe.db-*
+/netprobe
+/netprobe.db
+/netprobe.db-*
 *.zip
 
 # Binários e compilados
