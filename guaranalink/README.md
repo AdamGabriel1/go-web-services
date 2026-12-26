@@ -13,7 +13,8 @@ Dependências de runtime: nenhuma. O SQLite é o driver puro Go `modernc.org/sql
 ## Instalação
 
 ```sh
-go install github.com/AdamGabriel1/guaranalink@latest
+git clone https://github.com/AdamGabriel1/go-web-services && cd go-web-services/guaranalink
+go install .
 # ou, a partir do código:
 make build   # gera ./guaranalink
 ```

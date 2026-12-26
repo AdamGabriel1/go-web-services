@@ -27,13 +27,8 @@ backend project from **versioned, embedded templates**. It supports:
 
 ```bash
 # go install (requires Go ≥ 1.22)
-go install github.com/AdamGabriel1/api-forge@latest
-
-# Homebrew (once the tap is published)
-brew install AdamGabriel1/tap/api-forge
-
-# Or download a prebuilt binary from the Releases page:
-#   https://github.com/AdamGabriel1/api-forge/releases
+git clone https://github.com/AdamGabriel1/go-web-services && cd go-web-services/api-forge
+go install .
 ```
 
 Verify the install:
