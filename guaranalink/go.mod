@@ -1,4 +1,4 @@
-module guaranalink
+module github.com/AdamGabriel1/go-web-services/guaranalink
 
 go 1.26.0
 

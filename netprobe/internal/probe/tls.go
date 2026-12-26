@@ -8,7 +8,7 @@ import (
 	"math"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 // probeTLS faz o handshake TLS e valida o certificado do alvo host:porta.

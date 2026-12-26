@@ -11,7 +11,7 @@ import (
 	"net/url"
 	"time"
 
-	"gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
 )
 
 // RegisterBuiltins registra http_webhook, sleep_demo e fail_demo.

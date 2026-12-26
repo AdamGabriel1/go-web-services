@@ -1,4 +1,4 @@
-module edgegate
+module github.com/AdamGabriel1/go-web-services/edgegate
 
 go 1.22
 

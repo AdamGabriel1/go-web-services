@@ -16,7 +16,7 @@ GO ?= go
 GOFLAGS := -trimpath
 LDFLAGS := -s -w
 VERSION := $(shell git describe --tags --always --dirty 2>/dev/null || echo dev)
-PKG := github.com/AdamGabriel1/api-forge/internal/engine
+PKG := github.com/AdamGabriel1/go-web-services/api-forge/internal/engine
 
 BIN_DIR := bin
 BIN := $(BIN_DIR)/api-forge

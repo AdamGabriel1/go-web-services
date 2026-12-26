@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
 
 	_ "modernc.org/sqlite"
 )

@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"edgegate/internal/resilience"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/resilience"
 )
 
 func backend(t *testing.T, raw string) *Backend {

@@ -5,7 +5,7 @@ package main
 import (
 	"os"
 
-	"github.com/AdamGabriel1/api-forge/cmd"
+	"github.com/AdamGabriel1/go-web-services/api-forge/cmd"
 )
 
 func main() {

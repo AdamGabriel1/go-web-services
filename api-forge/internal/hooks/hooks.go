@@ -16,7 +16,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AdamGabriel1/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
 )
 
 // DefaultTimeout caps the wall-clock for any single hook.

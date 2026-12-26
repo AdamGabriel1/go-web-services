@@ -9,10 +9,10 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/alert"
-	"netprobe/internal/config"
-	"netprobe/internal/probe"
-	"netprobe/internal/store"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/alert"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/store"
 )
 
 func setup(t *testing.T, local bool) http.Handler {

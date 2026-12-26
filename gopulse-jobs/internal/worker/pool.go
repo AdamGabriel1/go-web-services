@@ -9,8 +9,8 @@ import (
 	"sync"
 	"time"
 
-	"gopulse-jobs/internal/domain"
-	"gopulse-jobs/internal/metrics"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/metrics"
 )
 
 // Store é a porta de persistência do pool (implementada por store.Store).

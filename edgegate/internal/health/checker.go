@@ -11,8 +11,8 @@ import (
 	"sync"
 	"time"
 
-	"edgegate/internal/balancer"
-	"edgegate/internal/config"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/balancer"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/config"
 )
 
 type Checker struct {

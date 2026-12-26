@@ -16,7 +16,7 @@ builds:
       - -trimpath
     ldflags:
       - -s -w
-      - -X github.com/AdamGabriel1/api-forge/internal/engine.Version={{.Version}}
+      - -X github.com/AdamGabriel1/go-web-services/api-forge/internal/engine.Version={{.Version}}
     targets:
       - linux_amd64
       - linux_arm64

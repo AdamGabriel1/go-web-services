@@ -5,7 +5,7 @@ import (
 	"net"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 // probeTCP mede só a abertura da conexão TCP na porta.

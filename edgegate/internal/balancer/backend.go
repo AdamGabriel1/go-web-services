@@ -5,7 +5,7 @@ import (
 	"net/url"
 	"sync/atomic"
 
-	"edgegate/internal/resilience"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/resilience"
 )
 
 type Backend struct {

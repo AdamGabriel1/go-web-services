@@ -1,4 +1,4 @@
-module netprobe
+module github.com/AdamGabriel1/go-web-services/netprobe
 
 go 1.22
 

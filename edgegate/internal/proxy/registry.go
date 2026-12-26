@@ -6,8 +6,8 @@ import (
 	"sync"
 	"time"
 
-	"edgegate/internal/balancer"
-	"edgegate/internal/resilience"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/balancer"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/resilience"
 )
 
 // Registry mantém um Backend por URL entre recarregamentos,

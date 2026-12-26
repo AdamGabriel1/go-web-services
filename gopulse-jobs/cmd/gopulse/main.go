@@ -12,10 +12,10 @@ import (
 	"syscall"
 	"time"
 
-	"gopulse-jobs/internal/api"
-	"gopulse-jobs/internal/metrics"
-	"gopulse-jobs/internal/store"
-	"gopulse-jobs/internal/worker"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/api"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/metrics"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/store"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/worker"
 )
 
 type config struct {

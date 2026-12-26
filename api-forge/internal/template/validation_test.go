@@ -5,7 +5,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/AdamGabriel1/api-forge/templates"
+	"github.com/AdamGabriel1/go-web-services/api-forge/templates"
 )
 
 // testFS returns the real embedded FS for tests that exercise shipped

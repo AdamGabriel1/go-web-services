@@ -7,7 +7,7 @@ import (
 	"text/tabwriter"
 	"time"
 
-	"netprobe/internal/store"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/store"
 )
 
 // TargetStats resume um alvo no período.

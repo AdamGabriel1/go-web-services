@@ -9,7 +9,7 @@ import (
 	"net/http/httputil"
 	"time"
 
-	"edgegate/internal/balancer"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/balancer"
 )
 
 type backendKey struct{}

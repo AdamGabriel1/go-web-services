@@ -19,9 +19,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/AdamGabriel1/api-forge/internal/hooks"
-	"github.com/AdamGabriel1/api-forge/internal/template"
-	"github.com/AdamGabriel1/api-forge/internal/validate"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/hooks"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/validate"
 )
 
 // Version is the api-forge binary version, injected via -ldflags at build time.

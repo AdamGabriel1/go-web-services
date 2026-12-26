@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"edgegate/internal/balancer"
-	"edgegate/internal/config"
-	"edgegate/internal/resilience"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/balancer"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/config"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/resilience"
 )
 
 func TestCheckerMarksUnhealthyAndRecovers(t *testing.T) {

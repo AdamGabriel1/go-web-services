@@ -15,7 +15,7 @@ import (
 	"strings"
 	"sync"
 
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 const schema = `CREATE TABLE checks (id INT PRIMARY KEY, target TEXT, checked_at INT, ok BOOL, total_ms FLOAT, error TEXT);

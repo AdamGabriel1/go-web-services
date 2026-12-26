@@ -4,10 +4,10 @@ import (
 	"fmt"
 	"io"
 
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/engine"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/templates"
 	"github.com/spf13/cobra"
-	"github.com/AdamGabriel1/api-forge/internal/engine"
-	"github.com/AdamGabriel1/api-forge/internal/template"
-	"github.com/AdamGabriel1/api-forge/templates"
 )
 
 func newListCmd() *cobra.Command {

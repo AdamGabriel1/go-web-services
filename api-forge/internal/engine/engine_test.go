@@ -11,9 +11,9 @@ import (
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
 
-	"github.com/AdamGabriel1/api-forge/internal/template"
-	"github.com/AdamGabriel1/api-forge/internal/validate"
-	"github.com/AdamGabriel1/api-forge/templates"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/validate"
+	"github.com/AdamGabriel1/go-web-services/api-forge/templates"
 )
 
 // helper: run engine in tempdir.

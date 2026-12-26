@@ -5,7 +5,7 @@ import (
 	"net"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 // probeDNS resolve o nome do alvo e confirma que há ao menos um endereço.

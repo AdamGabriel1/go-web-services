@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 func TestStoreRoundTrip(t *testing.T) {

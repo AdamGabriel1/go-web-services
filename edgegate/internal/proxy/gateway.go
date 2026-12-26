@@ -13,10 +13,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"edgegate/internal/balancer"
-	"edgegate/internal/config"
-	"edgegate/internal/middleware"
-	"edgegate/internal/web"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/balancer"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/config"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/middleware"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/web"
 )
 
 // Gateway une registro, tabela atual, rate limiter e endpoints internos.

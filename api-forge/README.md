@@ -27,8 +27,7 @@ backend project from **versioned, embedded templates**. It supports:
 
 ```bash
 # go install (requires Go ≥ 1.22)
-git clone https://github.com/AdamGabriel1/go-web-services && cd go-web-services/api-forge
-go install .
+go install github.com/AdamGabriel1/go-web-services/api-forge@latest
 ```
 
 Verify the install:

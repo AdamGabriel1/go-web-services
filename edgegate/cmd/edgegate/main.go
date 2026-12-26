@@ -14,9 +14,9 @@ import (
 	"syscall"
 	"time"
 
-	"edgegate/internal/config"
-	"edgegate/internal/health"
-	"edgegate/internal/proxy"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/config"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/health"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/proxy"
 )
 
 func main() {

@@ -13,7 +13,7 @@ import (
 	"testing"
 	"time"
 
-	"edgegate/internal/config"
+	"github.com/AdamGabriel1/go-web-services/edgegate/internal/config"
 )
 
 func quietLogger() *slog.Logger { return slog.New(slog.NewTextHandler(io.Discard, nil)) }

@@ -10,7 +10,7 @@ import (
 	"net/http/httptrace"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 // maxBody limita quanto do corpo é lido, para medir o total sem baixar páginas grandes.

@@ -11,9 +11,9 @@ import (
 	"testing"
 	"time"
 
-	"gopulse-jobs/internal/domain"
-	"gopulse-jobs/internal/metrics"
-	"gopulse-jobs/internal/store"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/metrics"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/store"
 )
 
 type harness struct {

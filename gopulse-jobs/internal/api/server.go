@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"gopulse-jobs/internal/domain"
-	"gopulse-jobs/internal/metrics"
-	"gopulse-jobs/internal/web"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/metrics"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/web"
 )
 
 var (

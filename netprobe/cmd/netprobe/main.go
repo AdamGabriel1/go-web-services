@@ -17,14 +17,14 @@ import (
 	"syscall"
 	"time"
 
-	"netprobe/internal/alert"
-	"netprobe/internal/config"
-	"netprobe/internal/dashboard"
-	"netprobe/internal/minidb"
-	"netprobe/internal/probe"
-	"netprobe/internal/report"
-	"netprobe/internal/store"
-	"netprobe/internal/web"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/alert"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/dashboard"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/minidb"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/report"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/store"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/web"
 )
 
 func main() {

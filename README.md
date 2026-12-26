@@ -15,7 +15,7 @@ Serviços web e ferramentas de backend em Go. Cada pasta é um projeto independe
 | [`netprobe`](./netprobe) | Monitor de disponibilidade (HTTP, TCP, DNS e TLS) com alertas | `go run ./cmd/netprobe check https://exemplo.com` |
 | [`portaria`](./portaria) | Gateway de API com rotas por prefixo, limite de requisições e chaves | `make build`<br>`./portaria -config portaria.json` |
 
-O README de cada pasta traz os detalhes de instalação, uso e testes.
+O README de cada pasta traz os detalhes de instalação, uso e testes. Com Go instalado, também dá para instalar um projeto direto: `go install github.com/AdamGabriel1/go-web-services/<pasta>@latest` (em alguns, o programa fica em `<pasta>/cmd/<nome>`).
 
 ## Baixar só um projeto
 

@@ -1,4 +1,4 @@
-module guaranazal
+module github.com/AdamGabriel1/go-web-services/guaranazal
 
 go 1.26.0
 

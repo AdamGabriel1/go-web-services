@@ -4,8 +4,8 @@ import (
 	"errors"
 	"fmt"
 
-	"github.com/AdamGabriel1/api-forge/internal/hooks"
-	"github.com/AdamGabriel1/api-forge/internal/validate"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/hooks"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/validate"
 )
 
 func isValidationErr(err error) bool {

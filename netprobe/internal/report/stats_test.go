@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/store"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/store"
 )
 
 func TestPercentileNearestRank(t *testing.T) {

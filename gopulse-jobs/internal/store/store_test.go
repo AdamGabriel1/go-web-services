@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
 )
 
 func newTestStore(t *testing.T) *Store {

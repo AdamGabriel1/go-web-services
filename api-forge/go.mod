@@ -1,4 +1,4 @@
-module github.com/AdamGabriel1/api-forge
+module github.com/AdamGabriel1/go-web-services/api-forge
 
 go 1.23.4
 

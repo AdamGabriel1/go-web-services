@@ -13,8 +13,8 @@ import (
 	tea "github.com/charmbracelet/bubbletea"
 	"github.com/charmbracelet/lipgloss"
 
-	"github.com/AdamGabriel1/api-forge/internal/template"
-	"github.com/AdamGabriel1/api-forge/templates"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/templates"
 )
 
 // Answers is what the form returns to the caller.

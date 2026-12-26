@@ -10,7 +10,7 @@ import (
 
 	"github.com/stretchr/testify/assert"
 
-	"github.com/AdamGabriel1/api-forge/internal/template"
+	"github.com/AdamGabriel1/go-web-services/api-forge/internal/template"
 )
 
 func TestShouldRun_Always(t *testing.T) {

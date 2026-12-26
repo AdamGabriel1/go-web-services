@@ -6,7 +6,7 @@ import (
 	"net"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 // Result é o resultado de uma sondagem.

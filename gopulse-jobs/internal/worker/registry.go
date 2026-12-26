@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"sync"
 
-	"gopulse-jobs/internal/domain"
+	"github.com/AdamGabriel1/go-web-services/gopulse-jobs/internal/domain"
 )
 
 // JobHandler executa um job. Erro comum = retry com backoff; Permanent(err) = DLQ imediata.

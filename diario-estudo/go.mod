@@ -1,4 +1,4 @@
-module diarioestudo
+module github.com/AdamGabriel1/go-web-services/diario-estudo
 
 go 1.26.0
 

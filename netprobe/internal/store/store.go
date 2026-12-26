@@ -9,7 +9,7 @@ import (
 
 	_ "modernc.org/sqlite"
 
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 //go:embed schema.sql

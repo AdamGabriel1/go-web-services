@@ -5,8 +5,8 @@ import (
 	"fmt"
 	"time"
 
-	"netprobe/internal/config"
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 // State é o estado de um alvo.

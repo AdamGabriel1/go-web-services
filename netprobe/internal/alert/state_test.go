@@ -4,8 +4,8 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/config"
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 var base = time.Date(2026, 12, 21, 12, 0, 0, 0, time.UTC)

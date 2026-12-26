@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/probe"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/probe"
 )
 
 // Usa o minidb de verdade, compilado do projeto vizinho.

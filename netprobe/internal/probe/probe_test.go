@@ -9,7 +9,7 @@ import (
 	"testing"
 	"time"
 
-	"netprobe/internal/config"
+	"github.com/AdamGabriel1/go-web-services/netprobe/internal/config"
 )
 
 func target(typ, addr string, timeout time.Duration) config.Target {

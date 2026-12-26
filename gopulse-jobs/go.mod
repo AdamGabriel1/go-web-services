@@ -1,4 +1,4 @@
-module gopulse-jobs
+module github.com/AdamGabriel1/go-web-services/gopulse-jobs
 
 go 1.22
 
